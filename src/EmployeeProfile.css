@@ -323,13 +323,28 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
+.profile-main,
+.profile-sidebar {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
     .profile-container {
         grid-template-columns: 1fr;
     }
 
     .profile-sidebar {
         min-height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-page-wrapper {
+        padding: 1rem;
+    }
+
+    .profile-main {
+        padding: 1.5rem;
     }
 
     .profile-form-grid {

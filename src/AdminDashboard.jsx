@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import API_BASE_URL from './apiConfig';
-import { LayoutDashboard, Users, BookOpen, LogOut, CheckCircle, Clock, XCircle, FileText, Bell, Settings, Activity } from 'lucide-react';
+import { LayoutDashboard, Users, BookOpen, LogOut, CheckCircle, Clock, XCircle, FileText, Bell, Settings, Activity, Menu, X } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import './AdminDashboard.css';
 import logo from './assets/logo.png';
@@ -21,6 +21,20 @@ const AdminDashboard = ({ activeTabDefault }) => {
     });
     const [recentAssignments, setRecentAssignments] = useState([]);
     const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+    const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
+    const closeSidebar = () => setIsSidebarOpen(false);
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(min-width: 1025px)');
+        const handleViewportChange = (e) => {
+            if (e.matches) setIsSidebarOpen(false);
+        };
+        if (mediaQuery.matches) setIsSidebarOpen(false);
+        mediaQuery.addEventListener('change', handleViewportChange);
+        return () => mediaQuery.removeEventListener('change', handleViewportChange);
+    }, []);
 
     const location = useLocation();
 
@@ -145,16 +159,29 @@ const AdminDashboard = ({ activeTabDefault }) => {
     return (
         <div className="dashboard-container">
             {/* Sidebar */}
-            <div className="sidebar">
+            <div className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
                 <div 
                     className="sidebar-header" 
                     onClick={() => {
                         setActiveTab('Dashboard');
                         navigate('/admin');
+                        closeSidebar();
                     }} 
-                    style={{ cursor: 'pointer' }}
+                    style={{ cursor: 'pointer', position: 'relative' }}
                 >
                     <img src={logo} alt="ORYFOLKS" style={{ height: '40px', width: 'auto' }} />
+                    <button
+                        type="button"
+                        className="sidebar-close-btn"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            closeSidebar();
+                        }}
+                        title="Close Menu"
+                        style={{ position: 'absolute', right: '12px' }}
+                    >
+                        <X size={20} />
+                    </button>
                 </div>
                 <nav className="sidebar-nav">
                     {menuItems.map((item) => (
@@ -164,6 +191,7 @@ const AdminDashboard = ({ activeTabDefault }) => {
                             onClick={() => {
                                 setActiveTab(item.name);
                                 navigate(item.path);
+                                closeSidebar();
                             }}
                         >
                             <item.icon size={20} />
@@ -186,10 +214,18 @@ const AdminDashboard = ({ activeTabDefault }) => {
                 </nav>
             </div>
 
+            {/* Sidebar Overlay */}
+            {isSidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
+
             {/* Main Content */}
             <div className="main-content">
                 <header className="dashboard-header">
-                    <h1>Welcome, Admin!</h1>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                        <button type="button" className="sidebar-toggle-btn" onClick={toggleSidebar} title="Open Menu">
+                            <Menu size={24} />
+                        </button>
+                        <h1>Welcome, Admin!</h1>
+                    </div>
                     <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                         <button
                             className="employee-nav-button"

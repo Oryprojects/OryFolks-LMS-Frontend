@@ -1,5 +1,6 @@
 .employee-dashboard-wrapper {
     min-height: 100vh;
+    width: 100%;
     background-color: #fff7ed;
     font-family: 'Inter', sans-serif;
 }
@@ -153,6 +154,8 @@
 /* Main Content Styles */
 .employee-main-content {
     max-width: 1600px;
+    width: 100%;
+    min-width: 0;
     margin: 0 auto;
     padding: 2rem;
 }
@@ -190,6 +193,7 @@
 
 .employee-banner-text {
     max-width: 800px;
+    min-width: 0;
 }
 
 .employee-banner-title {
@@ -274,6 +278,7 @@
     padding: 3rem;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.05);
+    min-width: 0;
 }
 
 
@@ -281,13 +286,15 @@
 .employee-courses-container {
     /* Default grid for other tabs */
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 2.5rem;
+    min-width: 0;
 }
 
 /* Horizontal Scroll Layout for All Courses */
 .employee-horizontal-section {
     margin-bottom: 3rem;
+    min-width: 0;
 }
 
 .employee-section-title {
@@ -625,14 +632,123 @@
     font-size: 0.875rem;
 }
 
+@media (max-width: 1024px) {
+    .employee-navbar {
+        padding: 0.75rem 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .employee-search-container {
+        margin: 0 1rem;
+    }
+
+    .employee-courses-card-wrapper {
+        padding: 2rem;
+    }
+}
+
 @media (max-width: 768px) {
+    .employee-navbar {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .employee-logo img {
+        height: 34px !important;
+    }
+
+    .employee-search-container {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .employee-nav-actions {
+        gap: 0.5rem;
+        margin-left: auto;
+    }
+
+    .employee-nav-button {
+        margin-right: 0 !important;
+        padding: 0.35rem 0.65rem !important;
+        font-size: 13px !important;
+    }
+
+    .employee-nav-label {
+        margin-right: 0 !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+
+    .employee-main-content {
+        padding: 1.25rem 1rem;
+    }
+
+    .employee-welcome-banner {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .employee-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .employee-banner-title {
+        font-size: 1.5rem;
+    }
+
+    .employee-tabs {
+        overflow-x: auto;
+        max-width: 100%;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .employee-tab-button {
+        padding: 0.65rem 1rem;
+        white-space: nowrap;
+    }
+
+    .employee-courses-card-wrapper {
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+
+    .employee-courses-container {
+        gap: 1.25rem;
+    }
+
     .employee-footer-content {
         flex-direction: column;
         gap: 2.5rem;
     }
 
+    .footer-brand-section {
+        min-width: 0;
+        width: 100%;
+    }
+
     .footer-links-grid {
         gap: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .employee-main-content {
+        padding: 1rem 0.75rem;
+    }
+
+    .employee-horizontal-scroll {
+        gap: 1rem;
+    }
+
+    .employee-horizontal-scroll .employee-course-card {
+        min-width: 240px;
+        max-width: 240px;
     }
 }
 
@@ -643,9 +759,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(15, 23, 42, 0.7);
+    background-color: rgba(11, 31, 56, 0.6);
     /* Darker, blurring overlay */
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(3px);
     display: flex;
     justify-content: center;
     align-items: center;

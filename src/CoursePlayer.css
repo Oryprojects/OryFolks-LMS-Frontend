@@ -619,8 +619,25 @@
         padding-right: 0;
     }
 
+    .cp-left-col,
+    .cp-sidebar {
+        min-width: 0;
+    }
+
     .cp-left-col {
         padding-right: 0;
         margin-right: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .cp-header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cp-video-container {
+        min-height: 220px;
     }
 }

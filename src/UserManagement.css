@@ -2,6 +2,7 @@
     padding: 24px;
     background-color: white;
     width: 100%;
+    min-width: 0;
     min-height: 85vh;
     margin: 0;
     border-radius: 12px;
@@ -49,7 +50,9 @@
 
 .um-search-group {
     position: relative;
-    width: 300px;
+    flex: 1 1 240px;
+    max-width: 320px;
+    width: 100%;
 }
 
 .um-search-icon {
@@ -74,6 +77,7 @@
 .um-filters {
     display: flex;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
 .um-filter-btn {
@@ -92,6 +96,7 @@
 .um-actions {
     display: flex;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
 .um-export-btn {
@@ -128,8 +133,23 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     /* Keep shadow as it adds depth */
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid #E5E7EB;
-    overflow: hidden;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .user-management-container {
+        padding: 16px;
+    }
+
+    .um-title {
+        font-size: 22px;
+    }
+
+    .um-search-group {
+        max-width: 100%;
+    }
 }
 
 .um-table {
