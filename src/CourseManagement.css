@@ -2,6 +2,7 @@
     padding: 24px;
     background-color: white;
     width: 100%;
+    min-width: 0;
     min-height: 90vh;
     padding-bottom: 60px;
     /* Increased height and bottom padding */
@@ -93,10 +94,12 @@
 
 .cm-filters {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     align-items: center;
     flex: 1;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
     /* Push to right based on image */
 }
 
@@ -112,9 +115,8 @@
 
 .cm-search-container {
     position: relative;
-    width: 500px;
-    /* Increased size */
-    max-width: 100%;
+    width: 100%;
+    max-width: 500px;
     box-sizing: border-box;
 }
 
@@ -155,9 +157,32 @@
 }
 
 /* Table */
+.cm-table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+
 .cm-table {
     width: 100%;
     border-collapse: collapse;
+}
+
+@media (max-width: 768px) {
+    .standalone-page-layout {
+        padding: 16px;
+    }
+
+    .course-management-container {
+        padding: 16px;
+    }
+
+    .cm-filters {
+        justify-content: flex-start;
+        width: 100%;
+    }
 }
 
 .cm-table th {

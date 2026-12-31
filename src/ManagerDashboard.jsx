@@ -806,6 +806,16 @@ const ManagerLayout = () => {
     const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
     const closeSidebar = () => setIsSidebarOpen(false);
 
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(min-width: 1025px)');
+        const handleViewportChange = (e) => {
+            if (e.matches) setIsSidebarOpen(false);
+        };
+        if (mediaQuery.matches) setIsSidebarOpen(false);
+        mediaQuery.addEventListener('change', handleViewportChange);
+        return () => mediaQuery.removeEventListener('change', handleViewportChange);
+    }, []);
+
     return (
         <div className="app-layout">
             <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
@@ -1330,8 +1340,8 @@ const TeamMemberDetails = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1423,8 +1433,8 @@ const TeamMemberDetails = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1881,8 +1891,8 @@ const CourseAssignment = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -1974,8 +1984,8 @@ const CourseAssignment = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -2255,8 +2265,8 @@ const CourseEnrollments = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -2355,8 +2365,8 @@ const CourseEnrollments = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                        backdropFilter: 'blur(4px)',
+                        backgroundColor: 'rgba(11, 31, 56, 0.6)',
+                        backdropFilter: 'blur(3px)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
