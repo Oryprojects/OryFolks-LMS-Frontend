@@ -109,6 +109,7 @@
     display: flex;
     gap: 24px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .form-col {
@@ -127,7 +128,8 @@
 }
 
 .thumbnail-preview {
-    width: 320px;
+    width: 100%;
+    max-width: 320px;
     /* Rectangular aspect ratio */
     height: 180px;
     border-radius: 8px;
