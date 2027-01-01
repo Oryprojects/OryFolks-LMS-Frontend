@@ -166,10 +166,9 @@ const AdminDashboard = ({ activeTabDefault }) => {
                         setActiveTab('Dashboard');
                         navigate('/admin');
                         closeSidebar();
-                    }} 
-                    style={{ cursor: 'pointer', position: 'relative' }}
+                    }}
                 >
-                    <img src={logo} alt="ORYFOLKS" style={{ height: '40px', width: 'auto' }} />
+                    <img src={logo} alt="ORYFOLKS" />
                     <button
                         type="button"
                         className="sidebar-close-btn"
@@ -178,9 +177,9 @@ const AdminDashboard = ({ activeTabDefault }) => {
                             closeSidebar();
                         }}
                         title="Close Menu"
-                        style={{ position: 'absolute', right: '12px' }}
+                        aria-label="Close Menu"
                     >
-                        <X size={20} />
+                        <X size={18} strokeWidth={2.5} />
                     </button>
                 </div>
                 <nav className="sidebar-nav">

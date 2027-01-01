@@ -24,20 +24,28 @@
     border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.sidebar-header {
+.dashboard-container .sidebar-header {
     padding: 32px 24px;
     background-color: white;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
     font-size: 18px;
     border-bottom: 1px solid #E2E8F0;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: relative;
+    cursor: pointer;
 }
 
-.sidebar-header img {
+.dashboard-container .sidebar-header img {
+    height: 40px;
     max-height: 48px;
+    max-width: 100%;
     width: auto;
+    display: block;
+    object-fit: contain;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
@@ -449,22 +457,31 @@ tbody tr:last-child td {
     background-color: #f3f4f6;
 }
 
-.sidebar-close-btn {
+.dashboard-container .sidebar-close-btn {
     display: none;
-    background: none;
-    border: none;
-    color: #94a3b8;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    border-radius: 50%;
-    transition: all 0.2s;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.sidebar-close-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
+.dashboard-container .sidebar-close-btn:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.dashboard-container .sidebar-close-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
 
 /* Sidebar Overlay */
@@ -490,7 +507,20 @@ tbody tr:last-child td {
         display: flex;
     }
 
-    .sidebar-close-btn {
+    .dashboard-container .sidebar-header {
+        padding: 20px 14px 20px 18px;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .dashboard-container .sidebar-header img {
+        height: auto;
+        max-height: 40px;
+        max-width: calc(100% - 44px);
+        min-width: 0;
+    }
+
+    .dashboard-container .sidebar-close-btn {
         display: flex;
     }
 
