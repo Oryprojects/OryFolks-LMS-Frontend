@@ -170,20 +170,20 @@ const Sidebar = ({ isOpen, onClose }) => {
                 onClick={() => {
                     navigate('/manager');
                     if (onClose) onClose();
-                }} 
-                style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', boxSizing: 'border-box', position: 'relative' }}
+                }}
             >
-                <img src={logo} alt="ORYFOLKS" style={{ height: '38px', width: 'auto' }} />
+                <img src={logo} alt="ORYFOLKS" />
                 <button 
+                    type="button"
                     className="sidebar-close-btn" 
                     onClick={(e) => { 
                         e.stopPropagation(); 
                         if (onClose) onClose(); 
                     }} 
                     title="Close Menu"
-                    style={{ position: 'absolute', right: '12px' }}
+                    aria-label="Close Menu"
                 >
-                    <X size={20} />
+                    <X size={18} strokeWidth={2.5} />
                 </button>
             </div>
 
